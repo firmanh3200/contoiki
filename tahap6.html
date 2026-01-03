@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indikator Kinerja Pegawai - GSBPM Tahap 6 (Analyze)</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #2563eb; /* Royal Blue */
+            --primary-dark: #1e40af;
+            --secondary-color: #0f172a; /* Dark Slate */
+            --accent-color: #10b981; /* Emerald Green */
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-dark));
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0wIDQwaDQwVjBIOHYzMmg4VjhoOHYzMmg4VjBIMHY0MHptMzItMzJ2OGg4VjhoLTh6IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .gsbpm-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        main {
+            max-width: 1200px;
+            margin: -3rem auto 3rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- GRID LAYOUT --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- CARD STYLES --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            transition: var(--transition);
+            border-top: 5px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-top-color: var(--accent-color);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #eff6ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .card-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke-width: 2;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .output-box {
+            background-color: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .output-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .output-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            main {
+                margin-top: -2rem;
+            }
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <span class="gsbpm-badge">GSBPM Phase 6</span>
+            <h1>Indikator Kinerja Pegawai</h1>
+            <p class="subtitle">Tahap Analisis (Analyze) - Mengubah data menjadi informasi statistik yang bermanfaat melalui eksplorasi, validasi, dan pemodelan.</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="grid-container">
+
+            <!-- Indicator 1 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- Clock Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <h2>Ketepatan Waktu Analisis</h2>
+                    <p>Mengukur kemampuan pegawai dalam menyelesaikan proses analisis data sesuai dengan jadwal atau timeline proyek yang telah ditetapkan.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Laporan Analisis yang diserahkan sebelum deadline (On-time Delivery Report).</span>
+                </div>
+            </div>
+
+            <!-- Indicator 2 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- Check Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <h2>Akurasi Metodologi</h2>
+                    <p>Tingkat kepatuhan pegawai dalam menerapkan standar statistik, rumus, dan algoritma yang sesuai untuk jenis data yang dianalisis.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Dokumen Teknis Metodologi dan Skrip Kode (Syntax/Script) yang tersimpan dengan benar.</span>
+                </div>
+            </div>
+
+            <!-- Indicator 3 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- Alert/Check Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    </div>
+                    <h2>Deteksi dan Penanganan Outlier</h2>
+                    <p>Kemampuan pegawai dalam mengidentifikasi data pencilan (outliers), data anomali, atau error input yang lolos dari tahap pembersihan sebelumnya.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Log Data Cleaning tambahan dan Laporan Pengecualian Data (Data Exception Report).</span>
+                </div>
+            </div>
+
+            <!-- Indicator 4 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- File Text Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <h2>Kualitas Interpretasi Data</h2>
+                    <p>Kualitas narasi dan kesimpulan yang dihasilkan dari hasil perhitungan statistik, apakah objektif, mendalam, dan mudah dipahami.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Narasi Analisis (Buletin/Artikel Statistik) yang bebas dari kesalahan interpretasi.</span>
+                </div>
+            </div>
+
+            <!-- Indicator 5 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- Bar Chart Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </div>
+                    <h2>Kuantitas Output Visualisasi</h2>
+                    <p>Produktivitas pegawai dalam menghasilkan beragam media visual (tabel dinamis, grafik, peta tematik, dashboard) untuk mendukung hasil analisis.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Koleksi File Visualisasi (Gambar/Infografis) dan Tabel Agregat.</span>
+                </div>
+            </div>
+
+            <!-- Indicator 6 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- Users Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h2>Koordinasi Tim Analis</h2>
+                    <p>Frekuensi dan kualitas komunikasi dengan pihak terkait (subjek statistik, validator internal) selama proses pemodelan berlangsung.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Notulen Rapat Koordinasi dan Tanggapan Terhadap Feedback Validasi.</span>
+                </div>
+            </div>
+
+            <!-- Indicator 7 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- Layers Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    </div>
+                    <h2>Replikabilitas Kode (Reproducibility)</h2>
+                    <p>Kemampuan pegawai menulis kode program (SPSS, R, Python, Stata) yang bersih, terdokumentasi, dan dapat dijalankan ulang oleh pegawai lain.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Repositori Kode (do-file/script) dengan komentar dan dokumentasi sintaks yang lengkap.</span>
+                </div>
+            </div>
+
+            <!-- Indicator 8 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- Shield Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h2>Kepatuhan Kerahasiaan Data</h2>
+                    <p>Ketaatan pegawai dalam memastikan bahwa data mikro yang sedang dianalisis tidak bocor atau disalahgunakan sebelum dipublikasi.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Surat Pernyataan Kerahasiaan (NDA) dan Log Akses Komputer yang aman.</span>
+                </div>
+            </div>
+
+            <!-- Indicator 9 -->
+            <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- Lightbulb Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"></line><line x1="10" y1="22" x2="14" y2="22"></line><path d="M15.09 14c.18-.9.27-1.85.26-2.83.07-3.75-2.72-6.96-6.47-7.12-3.75-.17-7.03 2.66-7.17 6.41-.06 1.47.36 2.9 1.19 4.12.75 1.1 1.84 1.92 3.1 2.32"></path><path d="M12 2v4"></path><path d="M4.93 4.93l2.83 2.83"></path><path d="M19.07 4.93l-2.83 2.83"></path></svg>
+                    </div>
+                    <h2>Inovasi Teknik Analisis</h2>
+                    <p>Kemampuan pegawai mengusulkan atau menerapkan metode analisis baru (machine learning, data mining) yang lebih efisien atau mendalam.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Proposal Metode Baru atau Draft Paper Analisis Lanjutan.</span>
+                </div>
+            </div>
+
+             <!-- Indicator 10 -->
+             <div class="card">
+                <div>
+                    <div class="card-icon">
+                        <!-- Database Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                    </div>
+                    <h2>Validasi Internal Hasil</h2>
+                    <p>Ketelitian pegawai dalam melakukan pengecekan silang (cross-check) hasil analisis dengan angka tahun sebelumnya atau data sumber lain.</p>
+                </div>
+                <div class="output-box">
+                    <span class="output-label">Output / Bukti</span>
+                    <span class="output-value">Form Validasi Hasil yang ditandatangani dan Berita Acara Konsistensi Data.</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Manajemen Kinerja Statistik</p>
+    </footer>
+
+</body>
+</html>

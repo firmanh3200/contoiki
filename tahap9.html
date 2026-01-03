@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indikator Kinerja Pegawai - Tahap 9 GSBPM (Evaluasi)</title>
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-color: #0056b3;
+            --primary-light: #e3f2fd;
+            --accent-color: #00897b;
+            --accent-light: #e0f2f1;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Header Section --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- Main Layout --- */
+        main {
+            max-width: 1200px;
+            margin: -2rem auto 3rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- Introduction Card --- */
+        .intro-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 3rem;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .intro-card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Grid for Indicators --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* --- KPI Card Design --- */
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            background-color: var(--primary-light);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .icon-box {
+            background-color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-body p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .metric {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Output Section within Card --- */
+        .output-section {
+            background-color: var(--bg-color);
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .output-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .output-item {
+            display: inline-flex;
+            align-items: center;
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            gap: 6px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .file-type {
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* --- Summary Table --- */
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 3rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* --- Utilities --- */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-quality { background-color: #e0f2f1; color: #00695c; }
+        .badge-time { background-color: #e3f2fd; color: #0d47a1; }
+        .badge-process { background-color: #fff3e0; color: #e65100; }
+
+        /* Print Styles */
+        @media print {
+            header { background: white; color: black; padding: 1rem; }
+            .kpi-card { break-inside: avoid; border: 1px solid #ccc; box-shadow: none; }
+            body { background: white; }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .grid-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Manajemen Kinerja Pegawai</h1>
+        <p>Fokus pada Tahap 9 GSBPM: Evaluasi & Penilaian Kualitas Proses</p>
+    </header>
+
+    <main>
+        <!-- Introduction Section -->
+        <section class="intro-card">
+            <h2>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                Tentang Tahap 9 GSBPM
+            </h2>
+            <p>
+                Tahap 9 dalam Generic Statistical Business Process Model (GSBPM) adalah <strong>Evaluasi</strong>. Pada tahap ini, pegawai dan manajer menilai seluruh proses statistik yang telah selesai untuk memastikan apakah proses tersebut telah memenuhi kebutuhan pengguna, standar kualitas, dan tujuan yang telah ditetapkan. Indikator kinerja di bawah ini mengukur efektivitas pegawai dalam melaksanakan penilaian, audit, dan dokumentasi pasca-produksi.
+            </p>
+        </section>
+
+        <!-- Indicators Grid -->
+        <div class="grid-container">
+            
+            <!-- Indicator 1 -->
+            <article class="kpi-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <h3>Ketepatan Waktu Laporan Evaluasi</h3>
+                </div>
+                <div class="card-body">
+                    <p>Mengukur seberapa cepat pegawai menyelesaikan dan mengirimkan laporan evaluasi akhir setelah tahap diseminasi selesai.</p>
+                    <span class="metric">Target: &le; 5 Hari Kerja</span>
+                    <span class="badge badge-time">Waktu</span>
+                </div>
+                <div class="output-section">
+                    <span class="output-label">Output Pegawai</span>
+                    <div class="output-item">
+                        Laporan Evaluasi Akhir <span class="file-type">PDF</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Indicator 2 -->
+            <article class="kpi-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <h3>Kelengkapan Dokumen Evaluasi</h3>
+                </div>
+                <div class="card-body">
+                    <p>Menilai kelengkapan aspek yang dievaluasi, termasuk biaya, jadwal, kualitas data, dan kepuasan pengguna.</p>
+                    <span class="metric">Target: 100% Checklist Terisi</span>
+                    <span class="badge badge-quality">Kualitas</span>
+                </div>
+                <div class="output-section">
+                    <span class="output-label">Output Pegawai</span>
+                    <div class="output-item">
+                        Form Ceklist Evaluasi <span class="file-type">XLSX</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Indicator 3 -->
+            <article class="kpi-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                    </div>
+                    <h3>Analisis Gap & Root Cause</h3>
+                </div>
+                <div class="card-body">
+                    <p>Kemampuan pegawai mengidentifikasi kesenjangan (gap) antara perencanaan dan realisasi, serta menganalisis akar masalahnya.</p>
+                    <span class="metric">Target: Identifikasi Akurat</span>
+                    <span class="badge badge-process">Analisis</span>
+                </div>
+                <div class="output-section">
+                    <span class="output-label">Output Pegawai</span>
+                    <div class="output-item">
+                        Dokumen Analisis Gap <span class="file-type">PPTX</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Indicator 4 -->
+            <article class="kpi-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    </div>
+                    <h3>Manajemen Feedback & Survei</h3>
+                </div>
+                <div class="card-body">
+                    <p>Tingkat responsivitas pegawai dalam mengumpulkan, menganalisis, dan merespons umpan balik dari pengguna data internal maupun eksternal.</p>
+                    <span class="metric">Target: Respon Rate &ge; 80%</span>
+                    <span class="badge badge-quality">Layanan</span>
+                </div>
+                <div class="output-section">
+                    <span class="output-label">Output Pegawai</span>
+                    <div class="output-item">
+                        Rekapitulasi Survei <span class="file-type">PDF</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Indicator 5 -->
+            <article class="kpi-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    </div>
+                    <h3>Usulan Perbaikan Berkelanjutan</h3>
+                </div>
+                <div class="card-body">
+                    <p>Jumlah dan kualitas usulan perbaikan proses (Continuous Improvement) yang diajukan pegawai berdasarkan hasil evaluasi.</p>
+                    <span class="metric">Target: Minimal 2 Inovasi/Siklus</span>
+                    <span class="badge badge-process">Pengembangan</span>
+                </div>
+                <div class="output-section">
+                    <span class="output-label">Output Pegawai</span>
+                    <div class="output-item">
+                        Matriks Rencana Aksi <span class="file-type">XLSX</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Indicator 6 -->
+            <article class="kpi-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <h3>Kepatuhan Terhadap SOP Evaluasi</h3>
+                </div>
+                <div class="card-body">
+                    <p>Tingkat kepatuhan pegawai dalam mengikuti prosedur operasional standar selama pelaksanaan fase evaluasi.</p>
+                    <span class="metric">Target: 100% Kepatuhan</span>
+                    <span class="badge badge-process">Proses</span>
+                </div>
+                <div class="output-section">
+                    <span class="output-label">Output Pegawai</span>
+                    <div class="output-item">
+                        Berita Acara Evaluasi <span class="file-type">DOCX</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Indicator 7 -->
+            <article class="kpi-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
+                    <h3>Pembaharuan Basis Pengetahuan</h3>
+                </div>
+                <div class="card-body">
+                    <p>Kecepatan pegawai dalam memperbarui dokumentasi pelajaran yang dipelajari (Lessons Learned) ke dalam pengetahuan organisasi.</p>
+                    <span class="metric">Target: Terupdate Real-time</span>
+                    <span class="badge badge-quality">Manajemen</span>
+                </div>
+                <div class="output-section">
+                    <span class="output-label">Output Pegawai</span>
+                    <div class="output-item">
+                        Wiki / Knowledge Base Entry <span class="file-type">HTML</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Indicator 8 -->
+            <article class="kpi-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                    <h3>Indeks Kepuasan Tim Kerja</h3>
+                </div>
+                <div class="card-body">
+                    <p>Penilaian terhadap koordinasi dan komunikasi pegawai selama proses evaluasi berlangsung (dinilai oleh rekan kerja).</p>
+                    <span class="metric">Target: Skor &ge; 4.0 (Skala 5)</span>
+                    <span class="badge badge-process">Tim</span>
+                </div>
+                <div class="output-section">
+                    <span class="output-label">Output Pegawai</span>
+                    <div class="output-item">
+                        Hasil Peer Review <span class="file-type">PDF</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Summary Table Section -->
+        <section class="table-container">
+            <div style="padding: 1.5rem; border-bottom: 1px solid #eee;">
+                <h3>Ringkasan Matriks Evaluasi</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">No</th>
+                        <th style="width: 30%;">Indikator Kinerja</th>
+                        <th style="width: 40%;">Deskripsi Aktivitas</th>
+                        <th style="width: 25%;">Output / Artefak</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Ketepatan Waktu</td>
+                        <td>Penyelesaian Laporan Evaluasi sesuai jadwal.</td>
+                        <td><strong>Laporan Evaluasi Akhir (PDF)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Kelengkapan Dokumen</td>
+                        <td>Verifikasi seluruh komponen kualitas proses.</td>
+                        <td><strong>Form Checklist Evaluasi (XLSX)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Analisis Gap</td>
+                        <td>Identifikasi selisih target vs realisasi.</td>
+                        <td><strong>Dokumen Analisis Gap (PPTX)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Manajemen Feedback</td>
+                        <td>Analisis kepuasan pengguna data.</td>
+                        <td><strong>Rekapitulasi Survei (PDF)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Perbaikan Berkelanjutan</td>
+                        <td>Perumusan rencana aksi perbaikan.</td>
+                        <td><strong>Matriks Rencana Aksi (XLSX)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Kepatuhan SOP</td>
+                        <td>Audit kepatuhan terhadap prosedur evaluasi.</td>
+                        <td><strong>Berita Acara Evaluasi (DOCX)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Pembaharuan Pengetahuan</td>
+                        <td>Dokumentasi pelajaran untuk masa depan.</td>
+                        <td><strong>Knowledge Base Entry (HTML)</strong></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Kepuasan Tim</td>
+                        <td>Evaluasi kinerja interpersonal dan koordinasi.</td>
+                        <td><strong>Hasil Peer Review (PDF)</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sistem Manajemen Kinerja Statistik</p>
+    </footer>
+
+</body>
+</html>

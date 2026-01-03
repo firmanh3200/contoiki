@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indikator Kinerja Pegawai (Extended) - GSBPM Tahap 5</title>
+    
+    <!-- Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #0e4b8c;
+            --primary-dark: #082e57;
+            --accent-color: #0ea5e9;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-dark: #1f2937;
+            --text-light: #64748b;
+            --bg-light: #f1f5f9;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(120deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+            color: var(--white);
+            padding: 4rem 1.5rem 3rem;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .header-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            max-width: 1400px;
+            margin: -2rem auto 3rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-box {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2.5rem;
+            border-left: 5px solid var(--accent-color);
+        }
+
+        /* --- Grid System --- */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- Card Styles --- */
+        .kpi-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+
+        .card-top {
+            padding: 1.25rem 1.5rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* --- List Items --- */
+        .kpi-item {
+            margin-bottom: 1.25rem;
+            position: relative;
+            padding-left: 0.75rem;
+            border-left: 2px solid transparent;
+        }
+
+        .kpi-item:hover {
+            border-left-color: var(--accent-color);
+            background-color: #f8fafc;
+            padding-left: 1rem; /* Slight animation */
+            border-radius: 0 4px 4px 0;
+            transition: all 0.2s;
+        }
+
+        .kpi-name {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-dark);
+        }
+
+        .kpi-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+        }
+
+        .output-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            background: #e2e8f0;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-top: 4px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+            background: var(--white);
+            margin-top: 2rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .kpi-grid { grid-template-columns: 1fr; }
+            .container { margin-top: -1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="header-badge"><i class="fas fa-cogs"></i> GSBPM Phase 5: Process</span>
+        <h1>Manajemen Kinerja Pegawai</h1>
+        
+    </header>
+
+    <div class="container">
+        
+        <div class="info-box">
+            <h3 style="margin-bottom:0.5rem; color:var(--primary-dark);">Contoh Indikator Kinerja Individu (IKI) pada tahap pengolahan data.</h3>
+        </div>
+
+        <div class="kpi-grid">
+
+            <!-- 1. Produktivitas -->
+            <article class="kpi-card">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="card-title">Produktivitas</h3>
+                </div>
+                <div class="card-content">
+                    <div class="kpi-item">
+                        <span class="kpi-name">Jumlah Record/Unit Diolah per Jam</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Laporan statistik harian volume data yang selesai diproses.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Rasio Penyelesaian Tugas Batch</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Progress bar persentase batch data yang telah selesai melalui editing.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Turnaround Time (TAT) Editing</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Grafik rata-rata waktu yang dibutuhkan dari masuk queue hingga selesai.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Jumlah Nilai Terimputasi</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Log aktivitas harian jumlah missing values yang berhasil diisi.</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. Kualitas Data (Dasar) -->
+            <article class="kpi-card">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                    <h3 class="card-title">Kualitas Data</h3>
+                </div>
+                <div class="card-content">
+                    <div class="kpi-item">
+                        <span class="kpi-name">Tingkat Error Pasca-Validasi</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Persentase error yang lolos validasi (target < 1%).</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Akurasi Koding (Klasifikasi)</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Hasil ulang QC terhadap kode KBJI/KBKI yang diterapkan pegawai.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Deteksi Outlier</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Daftar nomor unit yang teridentifikasi memiliki nilai ekstrem.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Konsistensi Antar-Variable</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Laporan status logika (misal: Usia vs Tahun Lahir) - Benar/Salah.</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. Kualitas Lanjutan (Baru) -->
+            <article class="kpi-card">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-microscope"></i></div>
+                    <h3 class="card-title">Kualitas Lanjutan</h3>
+                </div>
+                <div class="card-content">
+                    <div class="kpi-item">
+                        <span class="kpi-name">Konsistensi Antar-Penyaji (Inter-rater)</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Skor Kappa Cohen menunjukkan keseragaman koding antar pegawai.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Rasio Revisi oleh Supervisor</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Persentase pekerjaan yang harus dikembalikan untuk diperbaiki.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Deteksi Duplikasi Rekam</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Laporan unit yang teridentifikasi ganda dan status tindak lanjutnya.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Integritas Data (Hash Check)</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Laporan verifikasi hash file sebelum dan sesudah proses (Match/Unmatch).</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. Efisiensi Operasional (Baru) -->
+            <article class="kpi-card">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-stopwatch"></i></div>
+                    <h3 class="card-title">Efisiensi Operasional</h3>
+                </div>
+                <div class="card-content">
+                    <div class="kpi-item">
+                        <span class="kpi-name">Pengurangan Backlog Kasus</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Grafik penurunan jumlah kasus masalah (pending cases) yang menumpuk.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Rasio Penggunaan Macro/Otomasi</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Persentase tugas yang diselesaikan menggunakan script vs manual entry.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Waktu Downtime Produktif</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Log aktivitas menunggu (waiting time) karena sistem error atau data kurang.</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. Keamanan & Privasi (Baru) -->
+            <article class="kpi-card">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3 class="card-title">Keamanan & Privasi</h3>
+                </div>
+                <div class="card-content">
+                    <div class="kpi-item">
+                        <span class="kpi-name">Kepatuhan Akses Data (Log Audit)</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Laporan jejak akses (User log) yang menunjukkan siapa mengakses file sensitif kapan.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Insiden Pelanggaran Privasi</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Laporan insiden kebocoran data atau penggunaan data di luar ruang kerja (Target: 0).</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Penanganan Data Rahasia</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Bukti dokumentasi penghapusan sementara file (temp cleaning) setelah selesai.</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. Komunikasi & Koordinasi (Baru) -->
+            <article class="kpi-card">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-comments"></i></div>
+                    <h3 class="card-title">Komunikasi Tim</h3>
+                </div>
+                <div class="card-content">
+                    <div class="kpi-item">
+                        <span class="kpi-name">Respon Terhadap Query Pemeriksa</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Waktu respon rata-rata saat petugas lapangan menanyakan status kuesioner mereka.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Kejelasan Feedback Error</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc"> sampel catatan koreksi yang diberikan kepada pemeriksa (apakah mudah dipahami).</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Partisipasi dalam Briefing</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Daftar hadir dan catatan kontribusi ide saat meeting koordinasi harian.</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. Inovasi & Pengembangan (Baru) -->
+            <article class="kpi-card">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3 class="card-title">Inovasi & Proses</h3>
+                </div>
+                <div class="card-content">
+                    <div class="kpi-item">
+                        <span class="kpi-name">Usulan Perbaikan SOP</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Dokumen form usulan perbaikan alur kerja yang disetujui atasan.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Pembuatan Alat Bantu (Tools)</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">File script, macro Excel, atau template cek-list yang dibuat untuk mempercepat tim.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Transfer Pengetahuan (Mentoring)</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Notulensi atau dokumentasi sesi berbagi ilmu kepada pegawai baru.</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 8. Output Produk Final -->
+            <article class="kpi-card">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3 class="card-title">Output Produk</h3>
+                </div>
+                <div class="card-content">
+                    <div class="kpi-item">
+                        <span class="kpi-name">Ketersediaan Clean Data Set</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">File data final (microdata) bersih siap analisis dalam format CSV/SAV.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Laporan Hasil Validasi</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">Dokumen ringkasan error dan rekomendasi perbaikan untuk siklus berikutnya.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Metadata Terstruktur</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">DDI (Data Documentation Initiative) atau kamus data yang diperbarui.</span>
+                        </div>
+                    </div>
+                    <div class="kpi-item">
+                        <span class="kpi-name">Paradata Proses</span>
+                        <div class="kpi-meta">
+                            <span class="tag">Output</span>
+                            <span class="output-desc">File log durasi editing, waktu imputasi, dan identitas petugas prosesor.</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div> <!-- End Grid -->
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Manajemen Kinerja Statistik</p>
+    </footer>
+
+</body>
+</html>

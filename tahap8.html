@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indikator Kinerja - Tahap 8 GSBPM (Archiving)</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #0f172a;       /* Dark Slate/Black theme for archiving */
+            --primary-light: #334155;
+            --accent-color: #f59e0b;        /* Amber/Orange for contrast */
+            --accent-hover: #d97706;
+            --bg-light: #f1f5f9;
+            --bg-white: #ffffff;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --border-radius: 12px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gsbpm-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-color);
+        }
+
+        /* --- MAIN CONTENT --- */
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+        }
+
+        /* --- GRID LAYOUT --- */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* --- CARD DESIGN --- */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-color);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .step-badge {
+            background-color: var(--primary-light);
+            color: white;
+            font-weight: bold;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            margin-right: 0.8rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .card-body {
+            flex-grow: 1;
+        }
+
+        .indicator-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .indicator-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .indicator-text {
+            color: var(--text-main);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .output-box {
+            background-color: #fffbeb; /* Light amber bg */
+            border-left: 4px solid var(--accent-color);
+            padding: 0.8rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .output-text {
+            color: #92400e; /* Dark amber text */
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--primary-light);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Utility */
+        .status-icon {
+            width: 16px;
+            height: 16px;
+            fill: var(--accent-color);
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .nav-container { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="gsbpm-badge">GSBPM Phase 8</div>
+            <h1>Manajemen Kinerja Pegawai</h1>
+            <p class="subtitle">Tahap 8: Archiving (Pengarsipan) – Menyimpan dan menjaga data jangka panjang.</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <div style="font-weight:bold; color:var(--primary-color);">Navigasi Sub-proses:</div>
+            <div class="nav-links">
+                <a href="#strategy">8.1 Strategi Arsip</a>
+                <a href="#process">8.2 Proses Arsip</a>
+                <a href="#access">8.3 Akses & Dukungan</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="section-title">
+            <h2>Matrix KPI & Output Pengarsipan</h2>
+            <p>Daftar indikator kinerja untuk memastikan keamanan, integritas, dan ketersediaan data statistik untuk jangka panjang.</p>
+        </div>
+
+        <!-- 8.1 SELECT DATA / ARCHIVING STRATEGY -->
+        <div id="strategy" class="kpi-grid">
+            <!-- Card 1 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.1</span>
+                    <div class="card-title">Penentuan Kebijakan Retensi</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Persentase dataset yang memiliki jadwal retensi (penyimpanan) yang ditetapkan.</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">Dokumen Kebijakan Retensi Data (Data Retention Policy).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.1</span>
+                    <div class="card-title">Seleksi Data untuk Arsip</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Akurasi pemilihan metadata yang perlu diarsipkan bersama dataset.</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">Daftar Arsip (Archive Inventory) dan Metadata Terpilih.</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- 8.2 PERFORM ARCHIVING -->
+        <div id="process" class="kpi-grid">
+            <!-- Card 3 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.2</span>
+                    <div class="card-title">Proses Backup Data</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Persentase keberhasilan backup harian/mingguan tanpa error.</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">File Backup (Lengkap, .zip/.tar) dan Log Backup System.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.2</span>
+                    <div class="card-title">Verifikasi Integritas Data</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Jumlah mismatch pada checksum/hash saat verifikasi data arsip.</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">Laporan Validasi Integritas Data (Data Integrity Report).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.2</span>
+                    <div class="card-title">Anonimisasi & Enkripsi</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Persentase file yang berhasil dienkripsi sebelum disimpan ke cold storage.</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">Data Terenkripsi (Encrypted Archive Files) & Kunci Enkripsi.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.2</span>
+                    <div class="card-title">Manajemen Ruang Penyimpanan</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Persentase penggunaan kapasitas server arsip (tidak melebihi 85%).</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">Laporan Kapasitas Penyimpanan (Storage Capacity Report).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 7 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.2</span>
+                    <div class="card-title">Dokumentasi Struktur File</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Kelengkapan 'README' atau panduan membaca data yang diarsipkan.</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">Dokumen Panduan Teknis Arsip (Technical Documentation).</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- 8.3 MANAGE USER SUPPORT FOR ARCHIVING -->
+        <div id="access" class="kpi-grid">
+            <!-- Card 8 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.3</span>
+                    <div class="card-title">Pemulihan Data (Restore)</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Rata-rata waktu yang dibutuhkan untuk me-restore data dari arsip (RTO).</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">Dataset yang Berhasil Direstore (Restored Dataset).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 9 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.3</span>
+                    <div class="card-title">Permintaan Data Historis</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Jumlah permintaan akses data historis yang berhasil dipenuhi.</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">Tiket Layanan Data Historis (Historical Data Tickets).</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 10 -->
+            <article class="card">
+                <div class="card-header">
+                    <span class="step-badge">8.3</span>
+                    <div class="card-title">Pemusnahan Data (Destruction)</div>
+                </div>
+                <div class="card-body">
+                    <div class="indicator-group">
+                        <span class="indicator-label">Indikator Kinerja</span>
+                        <span class="indicator-text">Kepatuhan terhadap jadwal pemusnahan data yang sudah kedaluwarsa.</span>
+                    </div>
+                    <div class="output-box">
+                        <span class="indicator-label">Output</span>
+                        <p class="output-text">Sertifikat Pemusnahan Data (Data Destruction Certificate).</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Manajemen Kinerja Statistik</p>
+    </footer>
+
+</body>
+</html>

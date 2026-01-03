@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indikator Kinerja Pegawai - GSBPM</title>
+    <!-- Font Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --accent-hover: #2980b9;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --text-light: #666666;
+            --nav-height: 60px;
+            --header-height: 140px; /* Estimasi tinggi header + nav */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Smooth Scroll & Padding for Sticky Header */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* HEADER STICKY CONTAINER */
+        .header-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Top Bar (Title) */
+        .top-bar {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+        }
+
+        .top-bar h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .top-bar p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* NAVIGATION BAR */
+        .navbar {
+            background-color: var(--secondary-color);
+            color: white;
+            position: relative;
+            /* Navbar juga ikut sticky karena berada di dalam header-container yang sticky */
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--nav-height);
+        }
+
+        /* Menu Links */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #ecf0f1;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Mobile Hamburger Menu */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* Dropdown Logic (Mobile) */
+        @media (max-width: 992px) {
+            .nav-links {
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background-color: var(--secondary-color);
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+                box-shadow: 0 4px 5px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.nav-active {
+                max-height: 400px; /* Cukup untuk menampung semua menu */
+                border-bottom: 2px solid var(--accent-color);
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 1rem;
+                border-radius: 0;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+
+            .nav-links li a:hover {
+                background-color: rgba(255,255,255,0.1);
+            }
+
+            .hamburger {
+                display: block;
+            }
+            
+            html {
+                scroll-padding-top: 120px;
+            }
+        }
+
+        /* Main Content Layout */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem 3rem 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Section Titles for Anchoring */
+        .section-anchor {
+            grid-column: 1 / -1;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-anchor i {
+            color: var(--accent-color);
+        }
+
+        /* Card Styling */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            padding: 1.2rem;
+            background-color: #fafafa;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .phase-number {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            opacity: 0.8;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .kpi-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .kpi-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .indicator-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.2rem;
+        }
+
+        .indicator-label i {
+            color: var(--accent-color);
+            margin-right: 5px;
+        }
+
+        .output-value {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            background-color: #f8f9fa;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid #e1e1e1;
+            margin-top: 2rem;
+            background: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER CONTAINER -->
+    <div class="header-container">
+        <!-- Bagian Judul -->
+        <div class="top-bar">
+            <h1><i class="fa-solid fa-chart-pie"></i> Manajemen Kinerja Pegawai</h1>
+            <p>Contoh IKI di setiap Tahapan GSBPM</p>
+        </div>
+
+        <!-- Bagian Menu Navigasi (Dropdown Mobile) -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="hamburger" id="hamburger">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="tahap2.html" target="_Blank">Perencanaan</a></li>
+                    <li><a href="tahap3.html" target="_Blank">Pengumpulan</a></li>
+                    <li><a href="tahap4.html" target="_Blank">Pengolahan-1</a></li>
+                    <li><a href="tahap5.html" target="_Blank">Pengolahan-2</a></li>
+                    <li><a href="tahap6.html" target="_Blank">Analisis</a></li>
+                    <li><a href="tahap7.html" target="_Blank">Diseminasi</a></li>
+                    <li><a href="tahap8.html" target="_Blank">Pengarsipan</a></li>
+                    <li><a href="tahap9.html" target="_Blank">Evaluasi</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+
+    <main class="container">
+
+        <!-- HOME / INTRO -->
+        <section id="home" style="grid-column: 1 / -1;">
+            <div style="background: #e8f4fc; padding: 2rem; border-radius: 12px; border-left: 5px solid var(--accent-color);">
+                <p>Buku Saku ini merinci contoh-contoh Indikator Kinerja Individu (IKI) beserta output yang dihasilkan di setiap tahapan <strong><i>Generic Statistical Business Process Model (GSBPM)</i></strong>. Silakan gunakan menu di atas untuk navigasi antar tahapan proses yang lebih rinci. Halaman ini berisi Ringkasan GSBPM</p>
+            </div>
+        </section>
+
+        <!-- Kategori: Perencanaan (Phase 1 & 2) -->
+        <div id="perencanaan" class="section-anchor">
+            <i class="fa-solid fa-clipboard-list"></i> Tahapan Perencanaan
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <span class="phase-number">Phase 01</span>
+                    <h3 class="card-title">Specify Needs</h3>
+                </div>
+                <i class="fa-solid fa-clipboard-question card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Ketepatan Waktu Proposal</span>
+                    <span class="output-value">Proposal kegiatan statistik selesai sesuai timeline</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Kelengkapan Dokumen (ToR)</span>
+                    <span class="output-value">Dokumen ToR disetujui atasan</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Konsultasi Stakeholder</span>
+                    <span class="output-value">Notulen rapat dan daftar rekomendasi</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <span class="phase-number">Phase 02</span>
+                    <h3 class="card-title">Design</h3>
+                </div>
+                <i class="fa-solid fa-pen-ruler card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Akurasi Kerangka Sampel</span>
+                    <span class="output-value">Daftar sampel (Sampling List) valid</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Kualitas Instrumen</span>
+                    <span class="output-value">Master Kuesioner final</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Estimasi Anggaran</span>
+                    <span class="output-value">RAB yang realistis</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Kategori: Pengumpulan (Phase 3 & 4) -->
+        <div id="pengumpulan" class="section-anchor">
+            <i class="fa-solid fa-users-gear"></i> Tahapan Persiapan & Pengumpulan
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <span class="phase-number">Phase 03</span>
+                    <h3 class="card-title">Build</h3>
+                </div>
+                <i class="fa-solid fa-hammer card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Kesiapan Sistem (UAT)</span>
+                    <span class="output-value">Laporan UAT disetujui</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Perekrutan Petugas</span>
+                    <span class="output-value">Daftar petugas yang lulus seleksi</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Kompetensi Pelatihan</span>
+                    <span class="output-value">Rekap hasil ujian post-training</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <span class="phase-number">Phase 04</span>
+                    <h3 class="card-title">Collect</h3>
+                </div>
+                <i class="fa-solid fa-users-viewfinder card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Tingkat Respon</span>
+                    <span class="output-value">Persentase sampel berhasil diwawancarai</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Ketepatan Waktu Kirim</span>
+                    <span class="output-value">Data terkirim sebelum deadline</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Rasio Non-Respon</span>
+                    <span class="output-value">Laporan kendala lapangan (CATI/CAPI)</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Kategori: Pengolahan (Phase 5) -->
+        <div id="pengolahan" class="section-anchor">
+            <i class="fa-solid fa-server"></i> Tahapan Pengolahan
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <span class="phase-number">Phase 05</span>
+                    <h3 class="card-title">Process</h3>
+                </div>
+                <i class="fa-solid fa-gears card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Kecepatan Imputasi</span>
+                    <span class="output-value">Progress harian imputasi data</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Error Rate Coding</span>
+                    <span class="output-value">Data terkode valid</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Cleaning Data</span>
+                    <span class="output-value">Laporan Data Cleaning & Dataset Bersih</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Keamanan Data</span>
+                    <span class="output-value">Data terenskripsi siap analisis</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Kategori: Analisis (Phase 6) -->
+        <div id="analisis" class="section-anchor">
+            <i class="fa-solid fa-magnifying-glass-chart"></i> Tahapan Analisis
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <span class="phase-number">Phase 06</span>
+                    <h3 class="card-title">Analyze</h3>
+                </div>
+                <i class="fa-solid fa-chart-line card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Ketepatan Rumus</span>
+                    <span class="output-value">Tabel output analisis (Cross-tab/Regresi)</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Konsistensi Data</span>
+                    <span class="output-value">Nota analisis tren (Trend Analysis)</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Visualisasi Data</span>
+                    <span class="output-value">Grafik, Infografis, Dashboard</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Kategori: Diseminasi (Phase 7) -->
+        <div id="diseminasi" class="section-anchor">
+            <i class="fa-solid fa-bullhorn"></i> Tahapan Diseminasi
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <span class="phase-number">Phase 07</span>
+                    <h3 class="card-title">Disseminate</h3>
+                </div>
+                <i class="fa-solid fa-share-nodes card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Penggunaan Portal</span>
+                    <span class="output-value">Laporan statistik pengunjung website</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Kepuasan Pengguna</span>
+                    <span class="output-value">Hasil survei kepuasan pelanggan</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Jadwal Rilis Berita</span>
+                    <span class="output-value">Siaran Pers (Press Release) terbit</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Kategori: Pengarsipan (Phase 8) -->
+        <div id="pengarsipan" class="section-anchor">
+            <i class="fa-solid fa-box-archive"></i> Tahapan Pengarsipan
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <span class="phase-number">Phase 08</span>
+                    <h3 class="card-title">Archive</h3>
+                </div>
+                <i class="fa-solid fa-database card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Kelengkapan Metadata</span>
+                    <span class="output-value">File metadata (DDI/SDMX) lengkap</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Proses Arsip</span>
+                    <span class="output-value">Log sistem arsip digital</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Backup Data</span>
+                    <span class="output-value">Laporan backup sistem</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Kategori: Evaluasi (Phase 9) -->
+        <div id="evaluasi" class="section-anchor">
+            <i class="fa-solid fa-clipboard-check"></i> Tahapan Evaluasi
+        </div>
+
+        <article class="card">
+            <div class="card-header">
+                <div>
+                    <span class="phase-number">Phase 09</span>
+                    <h3 class="card-title">Evaluate</h3>
+                </div>
+                <i class="fa-solid fa-list-check card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Rekomendasi Perbaikan</span>
+                    <span class="output-value">Laporan Evaluasi Pasca Kegiatan</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Analisis Biaya</span>
+                    <span class="output-value">Laporan realisasi keuangan</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="indicator-label"><i class="fa-solid fa-check"></i> Pembaruan SOP</span>
+                    <span class="output-value">Dokumen SOP revisi (New Version)</span>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Manajemen Kinerja Statistik</p>
+    </footer>
+
+    <!-- Script untuk Menu Mobile -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+            
+            // Ubah ikon hamburger menjadi X
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('nav-active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup menu saat link diklik (untuk mobile UX yang lebih baik)
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('nav-active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard KPI GSBPM (Tab Version)</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        header h1 { font-size: 2rem; margin-bottom: 10px; }
+        header p { opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+        /* Navigation (Tabs) */
+        nav {
+            background-color: var(--white);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        /* Tombol Navigasi */
+        .nav-btn {
+            background: none;
+            border: 2px solid transparent;
+            color: var(--primary-color);
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #eaf2f8;
+        }
+
+        .nav-btn.active {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Tab Logic */
+        .tab-content {
+            display: none; /* Default: Sembunyikan semua konten */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block; /* Tampilkan jika punya class active */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+
+        /* Intro Box */
+        .intro-box {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+        }
+
+        /* Grid & Cards */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .card-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px;
+        }
+
+        .card-header h3 { margin: 0; font-size: 1.1rem; }
+        .card-body { padding: 15px; }
+
+        /* Tables */
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+        th { background-color: #f8f9fa; font-weight: 700; color: var(--primary-color); }
+        
+        /* Badges */
+        .badge {
+            display: inline-block; padding: 4px 8px; font-size: 0.75rem;
+            font-weight: bold; border-radius: 12px; color: white; margin-bottom: 5px;
+        }
+        .badge-qty { background-color: var(--secondary-color); }
+        .badge-qual { background-color: var(--warning-color); }
+        .badge-time { background-color: var(--accent-color); }
+        .badge-mgmt { background-color: var(--success-color); }
+
+        @media (max-width: 768px) {
+            .grid-container { grid-template-columns: 1fr; }
+            nav { flex-direction: column; }
+            .nav-btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Manajemen Kinerja Pegawai</h1>
+        <p>Tahap Perencanaan GSBPM</p>
+    </header>
+
+    <!-- Menu Navigasi (Tab Buttons) -->
+    <nav>
+        <button class="nav-btn active" data-tab="intro">Pengantar</button>
+        <button class="nav-btn" data-tab="phase01">Fase 0 & 1 (Persiapan)</button>
+        <button class="nav-btn" data-tab="phase2">Fase 2 (Build)</button>
+        <button class="nav-btn" data-tab="phase3">Fase 3 (Pengumpulan)</button>
+    </nav>
+
+    <main>
+        <!-- KONTEN 1: PENGANTAR -->
+        <div id="intro" class="tab-content active">
+            <div class="intro-box">
+                <h2 class="section-title">Tentang GSBPM</h2>
+                <p><strong>GSBPM (Generic Statistical Business Process Model)</strong> adalah standar kerja global untuk produksi statistik. Halaman ini membagi indikator kinerja berdasarkan fase-fase krusial agar terukur dan jelas.</p>
+                <br>
+                <p>Silakan klik tombol di atas untuk melihat detail <strong>Indikator Kinerja Pegawai (KPI)</strong> dan <strong>Output</strong> yang dihasilkan pada tiap tahapan.</p>
+            </div>
+        </div>
+
+        <!-- KONTEN 2: FASE 0 & 1 -->
+        <div id="phase01" class="tab-content">
+            <h2 class="section-title">Fase 0 & 1: Persiapan & Perencanaan</h2>
+            <p style="margin-bottom: 20px;">Tahap perumusan kebutuhan hingga desain instrumen dan sistem.</p>
+            
+            <div class="grid-container">
+                <!-- Card 1 -->
+                <div class="card">
+                    <div class="card-header"><h3>Perumusan Kebutuhan (Phase 0)</h3></div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Indikator</th><th>Output</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge badge-qty">Kuantitas</span>Jml klien dihubungi</td>
+                                        <td>Daftar Hadir / Log Kontak</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-qual">Kualitas</span>Ketepatan pemetaan kebutuhan</td>
+                                        <td>Laporan Analisis Kebutuhan Data</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-time">Waktu</span>Penyelesaian Draft ToR</td>
+                                        <td>Draft ToR & RAB Awal</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <div class="card-header"><h3>Desain Metodologi (Phase 1.1)</h3></div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Indikator</th><th>Output</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge badge-qual">Kualitas</span>Akurasi hitung sampel</td>
+                                        <td>Laporan Perhitungan Sampel</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-qual">Kualitas</span>Kesesuaian metode (PAPI/CAPI)</td>
+                                        <td>Proposal Metodologi</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-time">Waktu</span>Desain tabel output</td>
+                                        <td>Draft Tabel Output (Dummy)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <div class="card-header"><h3>Desain Instrumen (Phase 1.2)</h3></div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Indikator</th><th>Output</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge badge-qual">Kualitas</span>Validitas & Reliabilitas (Pre-test)</td>
+                                        <td>Laporan Hasil Uji Coba</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-qual">Kualitas</span>Logika skip pattern</td>
+                                        <td>Master Kuesioner</td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge badge-qual">Kualitas</span>Standar Klasifikasi</td>
+                                        <td>Buku Pencacahan / Kode Manual</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KONTEN 3: FASE 2 -->
+        <div id="phase2" class="tab-content">
+            <h2 class="section-title">Fase 2: Build (Konstruksi)</h2>
+            <p style="margin-bottom: 20px;">Membangun aplikasi, rekrutmen, dan logistik.</p>
+
+            <div class="grid-container">
+                <!-- Card IT -->
+                <div class="card">
+                    <div class="card-header"><h3>Tim IT & Sistem</h3></div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Indikator</th><th>Output</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge badge-time">Waktu</span>Progress Coding Aplikasi</td>
+                                    <td>Source Code Aplikasi</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-qty">Kuantitas</span>Jumlah bug diperbaiki</td>
+                                    <td>Laporan Bug Tracking</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-qual">Kualitas</span>Uji Beban Server</td>
+                                    <td>Laporan Load Test</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Card Statistisi -->
+                <div class="card">
+                    <div class="card-header"><h3>Tim Statistisi</h3></div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Indikator</th><th>Output</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge badge-qual">Kualitas</span>Penarikan Sampel Final</td>
+                                    <td>Master Sampel & Penunjuk</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-qual">Kualitas</span>Faktor Bobot Estimasi</td>
+                                    <td>File Weights</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-time">Waktu</span>Spesifikasi Edit/Imputasi</td>
+                                    <td>Buku Spesifikasi Edit</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Card Ops -->
+                <div class="card">
+                    <div class="card-header"><h3>Pelatihan & Ops</h3></div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Indikator</th><th>Output</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge badge-qty">Kuantitas</span>Modul & Simulasi</td>
+                                    <td>Modul Pelatihan</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-qty">Kuantitas</span>Rekrut Tenaga</td>
+                                    <td>Kontrak Kerja</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-time">Waktu</span>Distribusi Logistik</td>
+                                    <td>BAST Barang</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KONTEN 4: FASE 3 -->
+        <div id="phase3" class="tab-content">
+            <h2 class="section-title">Fase 3: Pengumpulan Data</h2>
+            <p style="margin-bottom: 20px;">Eksekusi lapangan dan pemantauan.</p>
+
+            <div class="grid-container">
+                <!-- Pencacah -->
+                <div class="card">
+                    <div class="card-header"><h3>Pencacah (Enumerator)</h3></div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Indikator</th><th>Output</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge badge-qty">Kuantitas</span>Kuota sampel/hari</td>
+                                    <td>Laporan Progress Harian</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-qual">Kualitas</span>Response Rate</td>
+                                    <td>Kuesioner Lengkap</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-mgmt">Manajemen</span>Non-Response Doc</td>
+                                    <td>Form NRF</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pengawas -->
+                <div class="card">
+                    <div class="card-header"><h3>Pengawas</h3></div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Indikator</th><th>Output</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge badge-qty">Kuantitas</span>% Re-interview</td>
+                                    <td>Laporan Re-interview</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-qual">Kualitas</span>Consistency Check</td>
+                                    <td>Laporan Selisih</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-mgmt">Manajemen</span>Solusi Kendala</td>
+                                    <td>Laporan Troubleshooting</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Monitoring -->
+                <div class="card">
+                    <div class="card-header"><h3>Koordinator (Monitoring)</h3></div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>Indikator</th><th>Output</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="badge badge-time">Waktu</span>Update Dashboard</td>
+                                    <td>Dashboard Real-time</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-qual">Kualitas</span>Uptime Server</td>
+                                    <td>Laporan Server</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge badge-time">Waktu</span>Fix Bug Lapangan</td>
+                                    <td>Patch Aplikasi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- JavaScript Script -->
+    <script>
+        // Ambil semua tombol navigasi
+        const navBtns = document.querySelectorAll('.nav-btn');
+        
+        // Ambil semua konten tab
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        // Fungsi untuk mengganti tab
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 1. Hapus class active dari semua tombol
+                navBtns.forEach(b => b.classList.remove('active'));
+                
+                // 2. Tambah class active ke tombol yang diklik
+                btn.classList.add('active');
+
+                // 3. Ambil ID tab target dari atribut data-tab
+                const tabId = btn.getAttribute('data-tab');
+
+                // 4. Sembunyikan semua konten
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // 5. Tampilkan konten yang sesuai dengan ID
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKP Pengumpulan Data GSBPM</title>
+    <!-- Menggunakan Font Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Menggunakan FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-census: #0d9488;
+            --accent-household: #d97706;
+            --accent-business: #7c3aed;
+            --accent-admin: #db2777;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Header Sticky */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 3rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Specific Colors for Sections */
+        #sensus .section-icon { background-color: var(--accent-census); }
+        #sensus h2 { color: var(--accent-census); }
+        
+        #survei-rt .section-icon { background-color: var(--accent-household); }
+        #survei-rt h2 { color: var(--accent-household); }
+        
+        #survei-usaha .section-icon { background-color: var(--accent-business); }
+        #survei-usaha h2 { color: var(--accent-business); }
+        
+        #kompilasi-admin .section-icon { background-color: var(--accent-admin); }
+        #kompilasi-admin h2 { color: var(--accent-admin); }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Card Styling */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        /* Card Border Colors */
+        #sensus .card::before { background-color: var(--accent-census); }
+        #survei-rt .card::before { background-color: var(--accent-household); }
+        #survei-usaha .card::before { background-color: var(--accent-business); }
+        #kompilasi-admin .card::before { background-color: var(--accent-admin); }
+
+        .card-header {
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .output-box {
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .output-label {
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .output-value {
+            color: var(--text-main);
+            font-weight: 500;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .output-value i {
+            margin-top: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #1e293b;
+            color: #94a3b8;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .nav-wrapper {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 0.8rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Sticky -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="brand">
+                <i class="fa-solid fa-chart-line"></i> GSBPM Phase 3
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#sensus">Sensus</a></li>
+                    <li><a href="#survei-rt">Survei RT</a></li>
+                    <li><a href="#survei-usaha">Survei Usaha</a></li>
+                    <li><a href="#kompilasi-admin">Kompilasi Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Manajemen Kinerja Pegawai</h1>
+            <p>Contoh Indikator Kinerja Individu (IKI) dan output pada tahap Pengumpulan Data.</p>
+        </div>
+    </section>
+
+    <!-- 1. Sensus -->
+    <section id="sensus">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-users-viewfinder"></i></div>
+                <div class="section-title">
+                    <h2>Sensus</h2>
+                    <p>Pencatatan data lengkap untuk seluruh unit populasi dalam wilayah tertentu.</p>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- Indikator 1 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Rasio Wilayah Tercacah (Coverage Rate)</h3>
+                        <p class="card-desc">Persentase blok sensus/BS yang telah selesai didata oleh petugas terhadap total beban kerja.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-map-location-dot"></i> Peta Wilayah Selesai & Laporan Progress Harian</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 2 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Laju Penyelesaian Pemutakhiran (Update Rate)</h3>
+                        <p class="card-desc">Kecepatan petugas dalam memverifikasi dan memperbarui daftar sampel/kerangka rumah tangga.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-list-check"></i> Daftar Sampel Terupdate (P4)</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 3 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Tingkat Respon Responden</h3>
+                        <p class="card-desc">Keberhasilan petugas mendapatkan wawancara penuh dari rumah tangga yang dikunjungi.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-clipboard-check"></i> Formulir Cacah Lengkap (Isian Penuh)</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 4 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Jumlah Kunjungan Ulang (Call Back)</h3>
+                        <p class="card-desc">Frekuensi petugas melakukan kunjungan ulang ke rumah tangga yang belum ditemui/menolak.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-rotate-right"></i> Jadwal Kunjungan Ulang & Formulir P5 (Tidak Ditemui/Menolak)</div>
+                    </div>
+                </div>
+
+                 <!-- Indikator 5 -->
+                 <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Kualitas Pengecekan Supervisi</h3>
+                        <p class="card-desc">Tingkat kepatuhan pencacah terhadap standar prosedur yang diverifikasi oleh pengawas.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-user-shield"></i> Formulir Supervisi & Daftar Temuan Perbaikan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Survei Rumah Tangga -->
+    <section id="survei-rt">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+                <div class="section-title">
+                    <h2>Survei Rumah Tangga</h2>
+                    <p>Pengumpulan data dari sampel rumah tangga untuk karakteristik sosial, ekonomi, dan demografi.</p>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- Indikator 1 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Rasio Sampel Berhasil (Response Rate)</h3>
+                        <p class="card-desc">Persentase rumah tangga sampel yang berhasil diwawancarai secara lengkap dibanding sampel terpilih.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-file-contract"></i> Kuesioner Terisi Lengkap (Filled Questionnaire)</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 2 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Rata-rata Durasi Wawancara</h3>
+                        <p class="card-desc">Efisiensi waktu petugas dalam menyelesaikan satu wawancara kuesioner standar.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-regular fa-clock"></i> Log Waktu (Time Logs) & Catatan Shift Kerja</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 3 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Item Non-Response Rate</h3>
+                        <p class="card-desc">Persentase pertanyaan yang tidak dijawab atau dijawab dengan "Refuse/Tahu" di dalam satu kuesioner.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-triangle-exclamation"></i> Laporan Pengecekan Data Kualitas (Cleaning Report)</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 4 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Tingkat Konsistensi Internal</h3>
+                        <p class="card-desc">Sejauh mana jawaban antar-modul/komponen kuesioner konsisten (diverifikasi oleh program CAPI/CATI).</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-bug"></i> Laporan Skip Error & Validasi Otomatis</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 5 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Ketepatan Pemilihan Responden</h3>
+                        <p class="card-desc">Keberhasilan petugas mewawancarai orang yang tepat sesuai kriteria pemilihan/responden kunci.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-user-check"></i> Formulir Kontrol Identitas Responden</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Survei Usaha -->
+    <section id="survei-usaha">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <div class="section-title">
+                    <h2>Survei Usaha</h2>
+                    <p>Pengumpulan data dari perusahaan atau badan usaha terkait produksi, keuangan, dan perdagangan.</p>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- Indikator 1 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Tingkat Pengembalian Kuesioner</h3>
+                        <p class="card-desc">Persentase perusahaan yang telah mengirimkan kembali kuesioner (online/kertas) sesuai tenggat waktu.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-inbox"></i> Dashboard Monitoring Respon (Monitoring System)</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 2 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Kepatuhan Pengisian Online</h3>
+                        <p class="card-desc">Jumlah perusahaan yang berhasil dipandu/tercatat melakukan pengisian melalui web dashboard vs manual.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-laptop-code"></i> Log Aktivitas Akun Perusahaan & Data Masuk CSV</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 3 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Frekuensi Tindak Lanjut (Follow-up)</h3>
+                        <p class="card-desc">Jumlah kontak (telepon/email/kunjungan) yang dilakukan surveyor kepada perusahaan yang merespon lambat.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-phone-volume"></i> Call Report Sheet & Riwayat Email</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 4 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Akurasi Data Keuangan</h3>
+                        <p class="card-desc">Tingkat ketepatan pengisian item nilai moneter (pendapatan/biaya) yang dideteksi saat pemeriksaan awal.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-coins"></i> Form Verifikasi Total Nilai (Outlier Tagging)</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 5 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Status NIB/NPWP Valid</h3>
+                        <p class="card-desc">Keberhasilan pencocokan data identitas usaha dengan basis data registrasi perusahaan.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-id-card"></i> Laporan Validasi Identitas Badan Usaha</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Kompilasi Data Administrasi -->
+    <section id="kompilasi-admin">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon"><i class="fa-solid fa-database"></i></div>
+                <div class="section-title">
+                    <h2>Kompilasi Data Administrasi</h2>
+                    <p>Pemanfaatan data yang sudah dihasilkan instansi pemerintah/otoritas untuk keperluan statistik.</p>
+                </div>
+            </div>
+
+            <div class="grid">
+                <!-- Indikator 1 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Volume Data Diekstraksi</h3>
+                        <p class="card-desc">Jumlah baris data (records) yang berhasil ditarik dari sistem sumber ke sistem penyimpanan statistik.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-file-csv"></i> Dataset Mentah (Raw Dataset) & Log Ekstraksi</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 2 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Tingkat Keberhasilan Record Linkage</h3>
+                        <p class="card-desc">Persentase data yang berhasil dipadankan (dicocokkan) dengan kerangka sampel atau data lainnya.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-link"></i> Tabel Mapping/Linkage Key & Data Terduplikasi</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 3 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Kelengkapan Metadata</h3>
+                        <p class="card-desc">Ketersediaan dokumentasi terkait definisi variabel, periode waktu, dan metodologi dari sumber admin.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-book-open"></i> Dokumentasi Variabel & Kamus Data (Data Dictionary)</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 4 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Tingkat Error Parsing Data</h3>
+                        <p class="card-desc">Jumlah anomali format data (misal: format tanggal salah, karakter aneh) yang terdeteksi saat impor.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-file-code"></i> Laporan Log Improt & Skrip Cleaning Data</div>
+                    </div>
+                </div>
+
+                <!-- Indikator 5 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Timeliness Penerimaan Data</h3>
+                        <p class="card-desc">Ketepatan waktu penerimaan file dari instansi sumber sesuai jadwal MOU/kerja sama.</p>
+                    </div>
+                    <div class="output-box">
+                        <span class="output-label">Output Pegawai</span>
+                        <div class="output-value"><i class="fa-solid fa-calendar-check"></i> Surat Penerimaan Data & Bukti Unduhan File</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Manajemen Kinerja Statistik</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indikator Kinerja Pegawai - GSBPM Tahap 4</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #00a8cc;
+            --accent-color: #e3f2fd;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --bg-body: #f4f7f6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-body);
+            padding-bottom: 50px;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styling */
+        .section-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .section-header {
+            background-color: var(--accent-color);
+            padding: 15px 25px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .section-header h2 {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-header h2 span {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+            text-transform: uppercase;
+        }
+
+        /* List/Table Styling */
+        .indicator-list {
+            padding: 0;
+            list-style: none;
+        }
+
+        .indicator-item {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s ease;
+        }
+
+        .indicator-item:last-child {
+            border-bottom: none;
+        }
+
+        .indicator-item:hover {
+            background-color: #fafafa;
+        }
+
+        .item-number {
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            min-width: 40px;
+            padding-right: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .label-ikp {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .text-ikp {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .output-box {
+            background-color: #f9f9f9;
+            border: 1px dashed #ccc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #444;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .output-box::before {
+            content: "📄";
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .indicator-item {
+                padding: 15px;
+            }
+
+            .item-number {
+                margin-bottom: 5px;
+            }
+            
+            .output-box {
+                margin-top: 5px;
+                margin-left: 0; /* Reset margin if needed */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Manajemen Kinerja Pegawai</h1>
+        <p>Generic Statistical Business Process Model (GSBPM) - Tahap 4: Process</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Intro Text -->
+        <div style="margin-bottom: 30px; text-align: justify;">
+            <p>Tahap 4 dalam GSBPM adalah fase <strong>Process</strong>, di mana data mentah diolah, dibersihkan, dan ditransformasikan menjadi informasi statistik. Berikut adalah rincian indikator kinerja pegawai beserta output yang dihasilkan pada setiap sub-prosesnya.</p>
+        </div>
+
+        <!-- Sub-proses 4.1 -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2><span>4.1</span> Process and Edit Data</h2>
+            </div>
+            <ul class="indicator-list">
+                <li class="indicator-item">
+                    <div class="item-number">1</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Ketepatan Waktu Entri Data (Persentase data selesai diinput sesuai jadwal)</span>
+                        <div class="output-box">Laporan Realisasi Entri Harian / Dashboard Progress</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">2</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Akurasi Entri Data (Persentase kesalahan ketik/typing error)</span>
+                        <div class="output-box">Laporan Error Entri / Hasil Verifikasi Entri Ganda</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">3</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Kelengkapan Coding (Persentase jawaban terbuka yang berhasil dikodekan)</span>
+                        <div class="output-box">File Data Terkode (Coded Data) / Masterframe</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">4</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Rasio Perbaikan Editing (Persentase error/inkonsistensi yang berhasil diperbaiki)</span>
+                        <div class="output-box">Laporan Hasil Editing (Cleaning Report) / Data Cleaning Log</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">5</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Kecepatan Respon dalam Perbaikan (Rata-rata waktu perbaikan error dari notifikasi)</span>
+                        <div class="output-box">Tikel Tiket Perbaikan / Log Perbaikan Data</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">6</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Jumlah Data Duplikat yang Dihapus</span>
+                        <div class="output-box">Laporan Identifikasi Duplikasi / File Data Unik</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">7</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Kepatuhan terhadap SOP Entri Data (Skor audit implementasi SOP)</span>
+                        <div class="output-box">Laporan Audit Mutu Internal / Checklist SOP</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sub-proses 4.2 -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2><span>4.2</span> Derive Variables and Statistical Units</h2>
+            </div>
+            <ul class="indicator-list">
+                <li class="indicator-item">
+                    <div class="item-number">11</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Akurasi Rumus Variabel Turunan (Persentase variabel turunan terhitung benar)</span>
+                        <div class="output-box">Dokumen Rumus / Codebook Terupdate</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">12</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Jumlah Variabel Turunan yang Berhasil Dibuat</span>
+                        <div class="output-box">File Data dengan Variabel Baru (Derived Dataset)</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">13</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Keberhasilan Imputasi Data Hilang (Missing Data)</span>
+                        <div class="output-box">Laporan Metodologi Imputasi / Dataset Terimputasi</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">14</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Ketepatan Pembobotan Data (Weighting)</span>
+                        <div class="output-box">File Data Terbobot (Weighted Dataset) / Laporan Weighting</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sub-proses 4.3 -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2><span>4.3</span> Calculate Adjustments and Estimates</h2>
+            </div>
+            <ul class="indicator-list">
+                <li class="indicator-item">
+                    <div class="item-number">17</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Akurasi Perhitungan Estimasi</span>
+                        <div class="output-box">Hasil Rekomputasi / Tabel Hasil Perhitungan</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">18</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Keandalan Hasil Seasonal Adjustment</span>
+                        <div class="output-box">File Output Seasonal Adjustment / Grafik Seasonal</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">19</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Waktu Penyelesaian Kalkulasi Indikator Makro</span>
+                        <div class="output-box">Laporan Timeliness Indikator Ekonomi</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sub-proses 4.4 -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2><span>4.4</span> Review and Validate</h2>
+            </div>
+            <ul class="indicator-list">
+                <li class="indicator-item">
+                    <div class="item-number">21</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Jumlah Outlier yang Terdeteksi dan Ditangani</span>
+                        <div class="output-box">Laporan Outlier / Daftar Pengecualian (Exclusion List)</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">22</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Konsistensi Antar-Periode</span>
+                        <div class="output-box">Laporan Time Series Consistency / Grafik Trend</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">23</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Konsistensi Antar-Sumber Data (Cross-check)</span>
+                        <div class="output-box">Nota Hasil Rekonsiliasi Data / Berita Acara Validasi Eksternal</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">25</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Persentase Output yang Lolos Quality Control (QC)</span>
+                        <div class="output-box">Sertifikat QC / Form Validasi Final</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sub-proses 4.5 -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2><span>4.5</span> Set up Statistical Outputs</h2>
+            </div>
+            <ul class="indicator-list">
+                <li class="indicator-item">
+                    <div class="item-number">27</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Jumlah Tabel/Grafik yang Disusun per Hari</span>
+                        <div class="output-box">File Tabel Excel/CSV / File Grafik (PNG/JPG)</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">28</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Akurasi Metadata (Teks, Label, Judul)</span>
+                        <div class="output-box">Draft Publikasi / Metadata Tabel</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">30</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Jumlah Data Confidential yang Disamarkan (Disclosure Control)</span>
+                        <div class="output-box">Laporan Kontrol Diseminasi / Data Tersamarkan (Microdata Confidential)</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Aspek Umum -->
+        <div class="section-card" style="border-left: 5px solid #666;">
+            <div class="section-header" style="background-color: #e0e0e0; border-left: none;">
+                <h2 style="color: #333;"><span>GEN</span> Aspek Umum & Manajemen</h2>
+            </div>
+            <ul class="indicator-list">
+                <li class="indicator-item">
+                    <div class="item-number">31</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Jumlah Masalah Teknis Sistem yang Diselesaikan</span>
+                        <div class="output-box">Tiket Helpdesk Closed / Laporan Maintenance</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">32</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Jumlah Dokumentasi Skrip/Sintaks yang Dibuat</span>
+                        <div class="output-box">Repositori Code / Dokumentasi Teknis Program</div>
+                    </div>
+                </li>
+                <li class="indicator-item">
+                    <div class="item-number">35</div>
+                    <div class="item-content">
+                        <span class="label-ikp">Indikator Kinerja</span>
+                        <span class="text-ikp">Tingkat Ketersediaan Data untuk Backup/Restore</span>
+                        <div class="output-box">Log Backup Server / Laporan Integritas Data</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Manajemen Kinerja Statistik</p>
+    </footer>
+
+</body>
+</html>

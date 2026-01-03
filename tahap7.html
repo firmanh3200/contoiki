@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indikator Kinerja Pegawai Lengkap - GSBPM Tahap 7</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #00a8cc;
+            --accent-color: #fca311;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --output-bg: #e8f4fd;
+            --output-border: #b3d7ff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .header-content { max-width: 1000px; margin: 0 auto; }
+
+        .gsbpm-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 1rem; font-weight: 800; }
+        p.subtitle { font-size: 1.1rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+        /* --- MAIN GRID --- */
+        main {
+            max-width: 1200px;
+            margin: -3rem auto 3rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .indicator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- CARD DESIGN --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+        .card-header {
+            padding: 1.2rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(0, 168, 204, 0.1);
+            color: var(--secondary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        .card-body { padding: 1.2rem; flex-grow: 1; }
+
+        .definition { font-size: 0.9rem; color: var(--text-dark); margin-bottom: 0.8rem; }
+
+        .formula-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+
+        .formula {
+            background-color: #f8f9fa;
+            padding: 0.6rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #555;
+            border-left: 3px solid #ddd;
+        }
+
+        /* --- OUTPUT SECTION --- */
+        .card-output {
+            background-color: var(--output-bg);
+            border-top: 1px dashed var(--output-border);
+            padding: 1rem 1.2rem;
+        }
+
+        .output-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .output-list { list-style: none; }
+
+        .output-list li {
+            position: relative;
+            padding-left: 1.1rem;
+            margin-bottom: 0.3rem;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        .output-list li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 1px;
+            color: var(--primary-color);
+            font-size: 0.7rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+            margin-top: 3rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header { padding: 3rem 1rem; clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%); }
+            h1 { font-size: 1.8rem; }
+            main { margin-top: -2rem; padding: 0 1rem; }
+            .indicator-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-content">
+            <div class="gsbpm-badge">GSBPM Phase 7: Dissemination</div>
+            <h1>Manajemen Kinerja Pegawai</h1>
+            <p class="subtitle">
+                Contoh Indikator kinerja dan output hasil kerja pada tahap penyebarluasan data.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+		<br><br>
+        <h2 class="section-title">Daftar Indikator Kinerja & Output</h2>
+        <div class="indicator-grid">
+
+            <!-- Indikator 1 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-regular fa-clock"></i></div>
+                    <div class="card-title">Ketepatan Waktu Rilis (On-Time Release)</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Tingkat kepatuhan pegawai dalam merilis publikasi statistik sesuai jadwal.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">(Jumlah Rilis Tepat Waktu / Total Rencana Rilis) × 100%</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Jadwal Rilis Terverifikasi.</li>
+                        <li>Dokumen Publikasi/BRS Terbit.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 2 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-check-double"></i></div>
+                    <div class="card-title">Akurasi Data Diseminasi</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Minimnya kesalahan teknis (typo, salah angka) pada produk rilis.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">100% - (Jumlah Error / Total Poin Data) × 100%</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Dokumen Quality Control (QC).</li>
+                        <li>Laporan Errata/Koreksi.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 3 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-users-viewfinder"></i></div>
+                    <div class="card-title">Indeks Kepuasan Pengguna</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Tingkat kepuasan pengguna terhadap layanan data dan kemudahan akses.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Rata-rata Skor Survei (Skala 1-5)</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Questionnaire Survei.</li>
+                        <li>Laporan Hasil Survei Kepuasan.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 4 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-headset"></i></div>
+                    <div class="card-title">Rata-rata Waktu Respon (SLA)</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Kecepatan pegawai merespon permintaan data melalui helpdesk/tiket.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Total Waktu Respon / Jumlah Tiket Selesai</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Log Tiket Helpdesk.</li>
+                        <li>Laporan Monitoring Layanan.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 5 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-chart-pie"></i></div>
+                    <div class="card-title">Produk Inovatif (Non-Tabel)</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Jumlah variasi produk penyajian data selain tabel (Infografis, Video, Dashboard).</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Jumlah Produk Kreatif per Periode</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>File Infografis/Poster.</li>
+                        <li>Link Dashboard Interaktif.</li>
+                        <li>File Video Penjelasan Data.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 6 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-globe"></i></div>
+                    <div class="card-title">Jangkauan Media Sosial</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Efektivitas penyebaran informasi melalui kanal digital media sosial.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Total Reach + Total Engagement</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>File Konten Post.</li>
+                        <li>Laporan Analitik Sosmed.</li>
+                        <li>Monitoring Komentar Netizen.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 7 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-box-archive"></i></div>
+                    <div class="card-title">Kelengkapan Metadata</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Kelengkapan informasi pendukung (metodologi, abstrak) dalam setiap rilis.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">(Item Metadata Terisi / Total Standar) × 100%</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>File Metadata (DSDI).</li>
+                        <li>Dokumen Abstrak & Metodologi.</li>
+                        <li>Glosarium Istilah.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 8 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-download"></i></div>
+                    <div class="card-title">Jumlah Akses Unduhan</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Kuantitas data yang diunduh pengguna, menunjukkan kebermanfaatan data.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Total "Hits" Download per Tabel/Rilis</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Laporan Log Traffik Website.</li>
+                        <li>Statistik Data Terpopuler.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 9 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="card-title">Kepatuhan Kerahasiaan</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Penerapan prinsip kerahasiaan data (confidentiality) dalam penyebaran.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">100% (Biner: 0 Pelanggaran)</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Dokumen Screening Data Micro.</li>
+                        <li>Laporan Audit Internal.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- ========================================= -->
+            <!-- INDIKATOR TAMBAHAN (NEW) -->
+            <!-- ========================================= -->
+
+            <!-- Indikator 10 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="card-title">Jumlah Kegiatan Edukasi</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Banyaknya kegiatan bimbingan teknis (Bimtek) atau webinar bagi pengguna data.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Frekuensi Kegiatan Bimtek/Webinar per Tahun</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Notulensi/Materi Presentasi.</li>
+                        <li>Daftar Hadir Peserta.</li>
+                        <li>Dokumentasi Foto/Video Kegiatan.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 11 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <div class="card-title">Tingkat Penyelesaian Layanan</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Persentase permintaan data yang berhasil dipenuhi (Completed).</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">(Tiket Selesai / Total Tiket Masuk) × 100%</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Laporan Status Tiket Bulanan.</li>
+                        <li>File Data yang dikirim ke User.</li>
+                        <li>Surat Balasan Resmi.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 12 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-newspaper"></i></div>
+                    <div class="card-title">Coverages Media Massa</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Jumlah pemberitaan media arus utama yang mengutip data statistik.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Jumlah Artikel Berita Online/Cetak yang Mengutip</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Dokumen Kliping Berita (Press Clipping).</li>
+                        <li>Analisis Sentimen Berita.</li>
+                        <li>Press Kit untuk Pers.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 13 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <div class="card-title">Skor SEO Website</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Seberapa mudah publikasi ditemukan di mesin pencari (Google/Bing).</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Skor SEO Tools (0-100) atau Ranking Keyword</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Laporan Audit SEO Bulanan.</li>
+                        <li>Daftar Rekomendasi Perbaikan Keyword.</li>
+                        <li>Rekam Jejak Peringkat Pencarian.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 14 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-paper-plane"></i></div>
+                    <div class="card-title">Frekuensi Newsletter</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Keteraturan pengiriman buletin elektronik ke pelanggan/berlangganan.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">(Jumlah Terbit / Jadwal Rencana) × 100%</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Template Email Newsletter.</li>
+                        <li>Log Pengiriman Email Blast.</li>
+                        <li>Statistik Open Rate & Click Rate.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 15 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-server"></i></div>
+                    <div class="card-title">Uptime/Availability Layanan</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Persentase ketersediaan website/server data untuk diakses publik.</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">(Total Waktu Online / Total Waktu Bulan) × 100%</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Laporan Monitoring Server.</li>
+                        <li>Insiden Log (Downtime Report).</li>
+                        <li>Laporan Pemeliharaan Rutin.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 16 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-universal-access"></i></div>
+                    <div class="card-title">Tingkat Aksesibilitas (Disabilitas)</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Kepatuhan dokumen terhadap standar aksesibilitas (PDF Tag, Alt Text).</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Skor Kepatuhan WCAG (Web Content Accessibility Guidelines)</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Laporan Audit Aksesibilitas.</li>
+                        <li>Dokumen PDF Tagged.</li>
+                        <li>Rekam Suara/Audio Deskripsi (bila ada).</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 17 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-spell-check"></i></div>
+                    <div class="card-title">Indeks Kejelasan Bahasa</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Tingkat keterbacaan konten statistik untuk khalayak umum (bukan ahli).</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Skor Flesch Reading Ease atau SMOG Index</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Dokumen Editing Bahasa.</li>
+                        <li>Glosarium Istilah Sederhana.</li>
+                        <li>Laporan Uji Baca (Readability Test).</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Indikator 18 -->
+            <article class="card">
+                <div class="card-header">
+                    <div class="icon-box"><i class="fa-solid fa-sack-dollar"></i></div>
+                    <div class="card-title">Efisiensi Biaya Penyebaran</div>
+                </div>
+                <div class="card-body">
+                    <p class="definition">Biaya yang dikeluarkan untuk setiap unit output (buku rilis/user yang terjangkau).</p>
+                    <span class="formula-label">Rumus:</span>
+                    <div class="formula">Total Biaya Operasional / Jumlah Output / Jumlah Pengguna</div>
+                </div>
+                <div class="card-output">
+                    <div class="output-title"><i class="fa-solid fa-file-export"></i> Output:</div>
+                    <ul class="output-list">
+                        <li>Laporan Realisasi Anggaran.</li>
+                        <li>Analisis Cost-Benefit.</li>
+                        <li>Laporan Penggunaan Alat Tulis/Perlengkapan.</li>
+                    </ul>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Manajemen Kinerja Statistik</p>
+    </footer>
+
+</body>
+</html>
